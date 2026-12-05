@@ -52,7 +52,7 @@ prototype/
 │   └── data/synthetic.py         # Synthetic earnings call generator
 ├── evals/
 │   ├── harness.py                # Pass^k + weighted grading
-│   └── cases/                    # seed.jsonl (5) + adversarial.jsonl (15)
+│   └── cases/                    # seed.jsonl (5) + adversarial.jsonl (25)
 ├── scripts/
 │   ├── run_e2e.py
 │   └── run_eval.py

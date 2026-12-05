@@ -6,7 +6,7 @@
 
 Whether you can be put in front of a $10M+ customer at the worst moment of an engagement and not make it worse.
 
-Public sources consistently flag this as the round that "eliminates many technically strong candidates" who passed the system design + coding + take-home rounds. The reason: technical chops don't help when the customer's exec demo is failing in real time.
+Candidate write-ups often describe this as the round that knocks out technically strong candidates who passed the system design + coding + take-home rounds. The reason: technical chops don't help when the customer's exec demo is failing in real time.
 
 | Common scenario | What it tests |
 |---|---|

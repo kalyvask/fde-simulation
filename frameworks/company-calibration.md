@@ -2,6 +2,8 @@
 
 > The frameworks in this repo are generic on purpose. But each employer has distinctive signals they grade on. This file documents what's publicly known about the major FDE-style employers — based on their own published material, candidate write-ups, and recruiter explanations available in 2026. Use it to tune your prep without changing the underlying frameworks.
 
+> **Dated content.** Comp figures below are an early-2026 snapshot from candidate reports, shown as order-of-magnitude bands only. Interview formats change too. Verify both against current sources and your recruiter before relying on them.
+
 ## The 4 main employer archetypes
 
 | Archetype | Role names | What they distinctively grade on |
@@ -41,7 +43,7 @@ Embedded technical work with their largest enterprise customers, often on safety
 
 ### Compensation reference (mid-to-senior, 2026)
 
-Public sources cite total comp packages stabilized at **$350K-$550K** for major-lab FDE-equivalent roles.
+Early-2026 candidate reports put total comp at roughly **$350K-$550K** for major-lab FDE-equivalent roles.
 
 ## Archetype 2 — Major AI lab, product-first
 
@@ -103,7 +105,7 @@ Customer-engagement-lifecycle ownership: discovery → solution design → testi
 
 ### Compensation reference
 
-Variable. Public sources cite **$150K-$210K base for AI Strategist roles** at well-funded AI workforce platforms in 2026, with total comp meaningfully below the major-lab band.
+Variable. Early-2026 candidate reports put **AI Strategist base pay around $150K-$210K** at well-funded AI workforce platforms in 2026, with total comp meaningfully below the major-lab band.
 
 ## Archetype 4 — Enterprise AI vendor
 
@@ -150,20 +152,16 @@ If you're interviewing for AI PM (not just FDE), you'll likely face this round. 
 
 The difference from FDE Recommendation interviews (our sim 3): AI Product Sense focuses on a single AI product / feature growth / design. FDE Recommendation focuses on customer-engagement scoping. Both share frameworks (3-lens, ORM, 4-dim testing) but the framing is different. See [`../simulations/3-recommendation-60min/`](../simulations/3-recommendation-60min/) for the FDE shape and [`consulting-frameworks.md`](consulting-frameworks.md#8-the-dasme-framework--ai-pm-specific-alternative-to-case) for the DASME framework specifically tuned to AI Product Sense.
 
-### Compensation reference for AI PM / FDE roles at frontier labs (mid-2026)
+### Compensation: how to calibrate (check live data, not this file)
 
-Public Levels.fyi medians for PM roles at the major AI labs. AI PM roles tend to cluster at or above these medians.
+Pay data for these roles moves faster than this repo is updated, and private-company equity is repriced with every funding round. This file deliberately does not list company-specific medians or valuations. Before a recruiter call:
 
-| Company | Median total comp (PM) | Range |
-|---|---|---|
-| **OpenAI** | ~$860K | $300K (Manager) → $950K+ (Staff). Mostly PPU-driven equity. |
-| **Meta** | ~$515K | $173K (L3) → $2.24M (Senior Director). L7 PMs at $987K median. |
-| **Google** | ~$473K | $182K (APM1) → $2.45M (L9/L10). Group PM at $757K median. Public equity. |
-| **Anthropic** | ~$468K | $468K-$651K range. Pre-IPO equity at $60B+ valuation (subject to repricing). |
+1. Pull current, level-matched data for the exact role title from Levels.fyi or a similar source, and note the date you pulled it.
+2. Separate cash from equity. For private companies, ask the recruiter for the share count, the last preferred price and any liquidity history, and value the grant yourself.
+3. Expect the archetypes to sit on different curves: frontier AI labs at the top, AI workforce platforms and enterprise AI vendors below them, with Solutions Engineer roles typically carrying a larger variable component.
+4. Compare offers per level, not per title. "FDE" covers anything from new-grad engineer to staff-level customer lead.
 
-These are PM medians, not specifically AI PM. AI PM roles cluster at or above these per recent coaching data. AI workforce platforms (Sierra-tier and below) operate on a lower curve, typically $200K-$350K total comp. Enterprise AI vendor Solutions Engineer / Customer Engineer roles: $200K-$320K.
-
-**Negotiation anchor**: if you're at Tier 1 (OpenAI / Anthropic / DeepMind for an AI PM or FDE role), the upper end of the band is real for senior candidates with prior production-AI experience. Don't anchor too low.
+**Negotiation anchor**: anchor on level-matched current data for the specific company, not on a median from a different role or year. Senior candidates with production-AI deployment experience are scarce; the upper end of a current band is realistic for them.
 
 ## Cross-cutting calibration: small / medium / large
 

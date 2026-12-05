@@ -6,7 +6,7 @@
 
 **The video walkthrough is the single most distinctive signal in product-first AI lab FDE take-homes.**
 
-Public sources consistently flag this as the unique element of major AI lab Deployed PM / FDE processes — and the reason is direct: FDEs present to executives weekly. The video is a direct simulation of the daily work, not a documentation artifact.
+Candidate write-ups often describe this as the unique element of major AI lab Deployed PM / FDE processes — and the reason is direct: FDEs present to executives weekly. The video is a direct simulation of the daily work, not a documentation artifact.
 
 Most candidates treat the video like a screencast walkthrough of their code. That's the wrong mental model. The video is a **5-minute executive briefing**, with you presenting to a senior customer-facing decision-maker. Your code is the supporting evidence, not the subject.
 

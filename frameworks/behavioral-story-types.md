@@ -24,7 +24,7 @@ When polishing each story below, ask: *which trust dimension am I demonstrating?
 
 ## The 5 required stories
 
-Public sources consistently flag these 5 story types as the ones FDE interviewers ask for across rounds. Have one polished, specific, outcome-tied story for each.
+Candidate write-ups and recruiter guidance point to these 5 story types as the ones FDE interviewers ask for most often. Have one polished, specific, outcome-tied story for each.
 
 | # | Story type | Common question shapes |
 |---|---|---|

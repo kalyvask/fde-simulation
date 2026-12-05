@@ -68,7 +68,7 @@ Run sim 0 before sim 1 (its charter becomes the wedge hypothesis) and sim 5 afte
 |---|---|---|---|
 | OpenAI Deployed Product Manager (Codex) | Sim 1 full engagement | Calder | Multi-stakeholder regulated deployment; closest to a strategic-account Codex rollout |
 | OpenAI Deployed Product Manager (any vertical customer) | Sim 1 full engagement | Calder or Helix | Both cases test deployment craft; pick the domain that matches the customer the role targets |
-| Anthropic Applied AI / Solutions Architect | Sim 2 take-home + sim 4 client simulation | Helix | Anthropic loops are known to include take-homes plus a customer-handling round |
+| Anthropic Applied AI / Solutions Architect | Sim 2 take-home + sim 4 client simulation | Helix | Candidate reports describe a take-home plus a customer-handling round; confirm the current loop with your recruiter |
 | Anthropic Forward Deployed Engineer | Sim 1 full engagement | Both, sequentially | The FDE role assesses end-to-end ownership; running both cases proves domain portability |
 | Sierra AI Agent Engineer | Sim 2 take-home + sim 4 client simulation | Calder | Sierra's product is voice/text customer ops; Calder's FNOL workflow is the closest analog |
 | Palantir Forward Deployed Engineer | Sim 1 full engagement | Both, sequentially | FDE-archetype role; Palantir originated The Delta Concept used in this repo |

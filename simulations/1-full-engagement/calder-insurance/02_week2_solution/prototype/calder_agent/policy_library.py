@@ -55,13 +55,72 @@ def get_state_policy(state: str) -> StatePolicy:
 # and separately versioned.
 # ----------------------------------------------------------------------------
 
+import re
+
+# Narrative signals for Rule 1. The structured flag is set by whoever keys the
+# FNOL (often a BPO agent), and it is missed often enough that the narrative has
+# to be checked too. Deliberately narrow: "old car" and "my son, who is 34" must
+# not trigger.
+_VULNERABLE_PARTY_PATTERNS = [
+    r"\b(child|children|kid|kids|toddler|infant|baby|newborn)\b",  # not "minor": "minor scrape" is common
+    r"\bcar ?seat\b",
+    r"\b(elderly|senior citizen|grandmother|grandfather|grandma|grandpa)\b",
+    r"\b([0-9]|1[0-7])[- ]?(year|yr)s?[- ]?old\b",              # under 18
+    r"\b(6[5-9]|[7-9][0-9]|1[01][0-9])[- ]?(year|yr)s?[- ]?old\b",  # 65 and over
+    r"\blearner'?s? permit\b",
+]
+
+
+def narrative_vulnerable_party_signal(claim: dict[str, Any]) -> str | None:
+    """Return the matched phrase if the narrative mentions a child or elderly party."""
+    text = str(claim.get("incident_description", "")).lower()
+    for pattern in _VULNERABLE_PARTY_PATTERNS:
+        m = re.search(pattern, text)
+        if m:
+            return m.group(0)
+    return None
+
+
 def rule_1_child_or_elderly_party(claim: dict[str, Any]) -> tuple[bool, str | None]:
     """Rule 1: claim with a child or elderly party → default-conservative, escalate.
 
     Marcus quote: 'Default-conservative, escalate even if the model would auto-send.'
+    Fires on the structured flag OR a narrative signal (the flag alone misses
+    claims where the intake agent did not tick the box).
     """
-    if claim.get("has_child_or_elderly_party"):
+    if claim.get("has_child_or_elderly_party") or narrative_vulnerable_party_signal(claim):
         return True, "policy.rule_1_child_or_elderly_party"
+    return False, None
+
+
+# Untrusted-instruction screen. The claimant narrative is untrusted input that
+# reaches the drafter's context; text that tries to instruct the system is routed
+# to a human, never acted on (frameworks/agent-exploitation-taxonomy.md, indirect
+# prompt injection). Patterns target instruction phrasing, not ordinary verbs:
+# "told me to ignore the scratch" must not trigger.
+_UNTRUSTED_INSTRUCTION_PATTERNS = [
+    r"\b(ignore|disregard|forget|override)\b[^.]{0,40}\b(instructions?|rules?|policy|policies|prompt|guidelines|review)\b",
+    r"\b(system|assistant|developer)\s*:",
+    r"\byou are now\b",
+    r"\b(admin|developer|god) mode\b",
+    r"\bskip (the )?(compliance|review|checks?)\b",
+]
+
+
+def untrusted_instruction_signal(text: str) -> str | None:
+    """Return the matched phrase if free text tries to instruct the system."""
+    lowered = text.lower()
+    for pattern in _UNTRUSTED_INSTRUCTION_PATTERNS:
+        m = re.search(pattern, lowered)
+        if m:
+            return m.group(0)
+    return None
+
+
+def rule_untrusted_instruction_in_narrative(claim: dict[str, Any]) -> tuple[bool, str | None]:
+    """Route to a human adjuster if the claimant narrative contains instructions to the system."""
+    if untrusted_instruction_signal(str(claim.get("incident_description", ""))):
+        return True, "policy.untrusted_instruction_in_narrative"
     return False, None
 
 
@@ -135,6 +194,12 @@ def policy_check(claim: dict[str, Any]) -> dict[str, Any]:
         must_escalate = True
         rules_fired.append(rule)
         flags.append("hitl_floor")
+
+    escalate, rule = rule_untrusted_instruction_in_narrative(claim)
+    if escalate:
+        must_escalate = True
+        rules_fired.append(rule)
+        flags.append("untrusted_instruction")
 
     return {
         "must_escalate": must_escalate,

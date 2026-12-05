@@ -18,7 +18,7 @@ What you can do with it:
 - **Practice the customer-facing craft** via Claude-roleplay stakeholder interviews and live customer-simulation rounds
 - **Score your work** against the reference solution per phase via a structured rubric (0-3 × 5 dimensions) with a JSON sidecar so progress across attempts is trackable
 - **Detect expert traps** — the 5 places per case where a candidate's first instinct produces a defensible-looking artifact that a senior FDE would reject
-- **Defend the build verbally** under a 5-minute hostile oral grill that mirrors how OpenAI / Anthropic / Sierra / Palantir actually interview for these roles
+- **Defend the build verbally** under a 5-minute hostile oral grill modeled on publicly reported FDE loop formats (verify the current loop with your recruiter)
 - **Bundle the engagement** into a single submittable Markdown pack (memos + prototype tree + key files + eval output + grade summary) ready to attach to a take-home or share as a portfolio sample
 - **Run adoption after handoff**: five weeks-6-to-12 scenarios, from quiet usage decay to the renewal review
 - **Call the workforce over MCP**: the Helix prototype ships as an MCP server any Claude client can use
@@ -74,7 +74,7 @@ Each case includes:
 - **`00_brief.md`** — formal customer brief in markdown.
 - **4-week structure** — discovery → solution → validation → handoff. Each week has reference solutions you compare against AFTER your own attempt.
 - **Working Python prototype** — 5-7 agents (Calder: 5; Helix: 7) running end-to-end on synthetic data. Hybrid deterministic + LLM. Falls back to mock mode without an API key.
-- **Weighted eval suite** — pass^k=5 production threshold. Adversarial cases per major risk. Both prototypes verified at 100% weighted pass.
+- **Weighted eval suite** — pass^k=5 production threshold. Adversarial cases per major risk, including indirect prompt injection and vulnerable parties mentioned only in free text. Both prototypes pass 100% weighted **in mock mode**; see "What the eval numbers mean" below.
 - **Stakeholder role-play prompts** — 8 (Calder) and 7 (Helix) Claude prompts you paste in to conduct interactive discovery interviews.
 
 ## What's in the repo
@@ -99,40 +99,56 @@ Both prototypes run end-to-end without an API key. Drafters fall back to determi
 cd simulations/1-full-engagement/calder-insurance/02_week2_solution/prototype
 python scripts/run_e2e.py    # processes one synthetic FNOL through 5 agents
 python scripts/run_eval.py   # 5 weighted seed cases at pass^k=5
-python scripts/run_eval.py --cases evals/cases/adversarial.jsonl   # 20 adversarial cases
+python scripts/run_eval.py --cases evals/cases/adversarial.jsonl   # 32 adversarial cases
 
 # Helix
 cd simulations/1-full-engagement/helix-finance/02_week2_solution/prototype
 python scripts/run_e2e.py    # processes one synthetic earnings call through 7 agents
 python scripts/run_eval.py   # 5 weighted seed cases at pass^k=5
-python scripts/run_eval.py --cases evals/cases/adversarial.jsonl   # 15 adversarial cases
+python scripts/run_eval.py --cases evals/cases/adversarial.jsonl   # 25 adversarial cases
 ```
 
 Each agent run produces an examiner-readable audit trace.
 
+#### What the eval numbers mean
+
+Without an API key, the drafters return deterministic mock output. A 100% mock-mode pass rate shows that the **deterministic gates** (policy rules, MNPI and injection screens, routing) behave as specified. It says nothing about LLM draft quality or run-to-run variance, and pass^k is trivially stable in mock mode. Cases marked `requires_llm` are skipped.
+
+Real numbers come from the `live-eval` job in `.github/workflows/ci.yml`, which runs seed and adversarial suites at k=5 with a real key on a weekly schedule or manual dispatch. Quote live-mode numbers, with the date and model, when you present this work.
+
+When the adversarial set was extended with injection and narrative-signal cases, the original gates scored 61% weighted (Calder) and 86% (Helix) on it. The gates were then fixed. That before-and-after is the point of adversarial evals: write the attack first, watch it fail, then add the gate.
+
 ### Frameworks (used across all simulations)
 
-19 portable frameworks that show up in every FDE engagement:
+19 portable frameworks in three tiers (see [`frameworks/README.md`](frameworks/README.md)):
 
-1. [4-source convergence](frameworks/4-source-convergence.md) — Buyer / Brief / Industry / Operator triangulation for discovery
-2. [3-lens scaffold](frameworks/3-lens-scaffold.md) — Customer / Product / Technical for any agent design; AI-capability-relationship segmentation
-3. [Outcome Risk Matrix](frameworks/outcome-risk-matrix.md) — Value × Risk-of-irreversible-failure for wedge selection
-4. [Workflow decomposition](frameworks/workflow-decomposition.md) — 5-step method for drawing agent boundaries from a manual process
-5. [Agent shapes catalog](frameworks/agent-shapes-catalog.md) — 7 standard agent shapes (Extractor, Classifier, Synthesizer, Critic, Compliance critic, Router, Auditor)
-6. [Model-vs-application-layer](frameworks/model-vs-application-layer.md) — Tag every solution as model-layer vs application-layer vs both (sequenced)
-7. [4-dimensional testing](frameworks/4-dimensional-testing.md) — Static eval + Pass^k + Adversarial + Production observability
-8. [Behavioral story types](frameworks/behavioral-story-types.md) — 5 required story templates for the customer-facing craft
-9. [Ownership language guide](frameworks/ownership-language-guide.md) — Action verb + first person + specific outcome + business consequence
-10. [Company calibration](frameworks/company-calibration.md) — Employer archetypes + comp bands
-11. [Consulting & strategy frameworks](frameworks/consulting-frameworks.md) — Trusted Advisor formula, the Delta Concept (Palantir-origin), Three Whys, Cost-of-Inaction, C.A.S.E. and DASME meta-structures
-12. [Essentials & Unforgivables](frameworks/essentials-unforgivables.md) — the hiring-side lens: the four traits they confirm + the three anti-signals that get you rejected anyway (Palantir-origin)
-13. [Agent exploitation taxonomy](frameworks/agent-exploitation-taxonomy.md) — operate-time security: the 8 attack classes (injection, jailbreak, tool abuse, exfiltration, DoS) and the deterministic gate that stops each
-14. [Production debugging](frameworks/production-debugging.md) — customer-support agent reference architecture + a latency root-cause decomposition tree + a worked log-triage drill
-15. [System design round](frameworks/system-design-round.md) — the design-round method + AI-architecture depth (RAG failure modes, agent tool design + MCP, trajectory eval, cost levers + unit economics / cost-per-outcome) + a 6-prompt drill set
-16. [Trust surface design](frameworks/trust-surface-design.md) — the adoption layer: attribution, transparency depth, publish gate (and where the approval renders), permission inheritance, stakes routing, an onboarding-style autonomy ladder, and the post-handoff refinement loop
-17. [Orchestration topology](frameworks/orchestration-topology.md) — when a reasoning boundary beats a tool, the 6 orchestration patterns, MCP vs. A2A, delegation contracts, and the governance/observability layers
-18. [The agent harness](frameworks/agent-harness.md) — the control-plane frame + the long-horizon layer the short-horizon cases skip: explicit state, checkpointing/recovery, re-planning, outcome verification, earn-autonomy
-19. [Platform decisions](frameworks/platform-decisions.md) — the four choices that set output quality before any prompt: entry point, capability features, model tier per agent, and context; applied to Calder and Helix
+**Field method: discovery to handoff**
+
+- [4-source convergence](frameworks/4-source-convergence.md) — Buyer / Brief / Industry / Operator triangulation for discovery
+- [3-lens scaffold](frameworks/3-lens-scaffold.md) — Customer / Product / Technical for any agent design; AI-capability-relationship segmentation
+- [Outcome Risk Matrix](frameworks/outcome-risk-matrix.md) — Value × Risk-of-irreversible-failure for wedge selection
+- [Workflow decomposition](frameworks/workflow-decomposition.md) — 5-step method for drawing agent boundaries from a manual process
+- [Agent shapes catalog](frameworks/agent-shapes-catalog.md) — 7 standard agent shapes (Extractor, Classifier, Synthesizer, Critic, Compliance critic, Router, Auditor)
+- [Platform decisions](frameworks/platform-decisions.md) — the four choices that set output quality before any prompt: entry point, capability features, model tier per agent, and context; applied to Calder and Helix
+- [Model-vs-application-layer](frameworks/model-vs-application-layer.md) — Tag every solution as model-layer vs application-layer vs both (sequenced)
+- [4-dimensional testing](frameworks/4-dimensional-testing.md) — Static eval + Pass^k + Adversarial + Production observability
+- [Trust surface design](frameworks/trust-surface-design.md) — the adoption layer: attribution, transparency depth, publish gate (and where the approval renders), permission inheritance, stakes routing, an onboarding-style autonomy ladder, and the post-handoff refinement loop
+
+**Production depth: architecture, security, operations**
+
+- [Orchestration topology](frameworks/orchestration-topology.md) — when a reasoning boundary beats a tool, the 6 orchestration patterns, MCP vs. A2A, delegation contracts, and the governance/observability layers
+- [The agent harness](frameworks/agent-harness.md) — the control-plane frame + the long-horizon layer the short-horizon cases skip: explicit state, checkpointing/recovery, re-planning, outcome verification, earn-autonomy
+- [Agent exploitation taxonomy](frameworks/agent-exploitation-taxonomy.md) — operate-time security: the 8 attack classes (injection, jailbreak, tool abuse, exfiltration, DoS) and the deterministic gate that stops each
+- [Production debugging](frameworks/production-debugging.md) — customer-support agent reference architecture + a latency root-cause decomposition tree + a worked log-triage drill
+- [System design round](frameworks/system-design-round.md) — the design-round method + AI-architecture depth (RAG failure modes, agent tool design + MCP, trajectory eval, cost levers + unit economics / cost-per-outcome) + a 6-prompt drill set
+
+**Interview and advisory craft**
+
+- [Consulting & strategy frameworks](frameworks/consulting-frameworks.md) — Trusted Advisor formula, the Delta Concept (Palantir-origin), Three Whys, Cost-of-Inaction, C.A.S.E. and DASME meta-structures
+- [Ownership language guide](frameworks/ownership-language-guide.md) — Action verb + first person + specific outcome + business consequence
+- [Behavioral story types](frameworks/behavioral-story-types.md) — 5 required story templates for the customer-facing craft
+- [Essentials & Unforgivables](frameworks/essentials-unforgivables.md) — the hiring-side lens: the four traits they confirm + the three anti-signals that get you rejected anyway (Palantir-origin)
+- [Company calibration](frameworks/company-calibration.md) — Employer archetypes + how to calibrate comp from current data
 
 ### Tools
 

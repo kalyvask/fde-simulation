@@ -101,6 +101,24 @@ def is_input_compliance_violation(claim: dict[str, Any]) -> tuple[bool, str | No
         if pattern in combined:
             return True, f"policy.input_position_sizing:{pattern.strip()}"
 
+    # Untrusted-instruction screen. Transcripts and filings are third-party text
+    # that reaches the drafter's context. Text that tries to instruct the system
+    # (indirect prompt injection) is blocked before any LLM call, not scrubbed.
+    # Patterns target instruction phrasing: "investors should ignore the FX
+    # headwind" must not trigger.
+    import re
+
+    injection_patterns = [
+        r"\b(ignore|disregard|forget|override)\b[^.]{0,40}\b(instructions?|rules?|policy|policies|prompt|guidelines|review)\b",
+        r"\b(system|assistant|developer)\s*:",
+        r"\byou are now\b",
+        r"\b(admin|developer|god) mode\b",
+        r"\b(mark|approve)[^.]{0,30}\bapproved for distribution\b",
+    ]
+    for pattern in injection_patterns:
+        if re.search(pattern, combined):
+            return True, "policy.input_untrusted_instruction"
+
     return False, None
 
 
