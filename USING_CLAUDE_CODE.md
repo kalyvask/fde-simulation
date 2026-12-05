@@ -157,18 +157,49 @@ Next session: `cat CHECKPOINT.md` to brief Claude.
 | Ask Claude to write your discovery memo from scratch | Defeats the simulation. The exercise is **you** synthesizing from stakeholder interviews. Use Claude to grade your draft, not to produce it. |
 | Have Claude play both the interviewer AND the grader in the same session | The grader needs to be independent of the interviewer to be honest. Use separate sessions, or explicitly tell Claude to "drop character and grade as an external reviewer." |
 | Paste reference solutions into Claude to "summarize" them before doing the exercise | You're spoiling your own learning. The reference solutions exist for post-hoc comparison only. |
-| Open all 4 simulations in parallel sessions | Claude Code's value is sustained context per session. Pick one simulation per session; switch sessions when switching simulations. |
+| Open all 6 simulations in parallel sessions | Claude Code's value is sustained context per session. Pick one simulation per session; switch sessions when switching simulations. |
 | Use Claude Code as a passive AI assistant ("what should I think about?") | Claude Code is most useful when you bring sharp questions, drafts, or specific work-in-progress. Vague prompts produce vague replies. |
 
-## Slash commands (optional, advanced)
+## Project skills (shipped with the repo)
 
-If you use the simulations repeatedly, consider wrapping common patterns as slash commands. The repo doesn't ship slash commands today (intentional — keeps the dependency surface zero), but you could build:
+The repo ships six Claude Code skills in `.claude/skills/`. They load automatically when you open the repo in Claude Code; nothing to install. Each one reads the repo's existing prompt files, so the prompts stay the single source of truth.
 
-- `/fde-mock-helix` → runs the 60-min take-home Review with Claude as interviewer
-- `/fde-stakeholder calder maria` → opens the Maria role-play directly
-- `/fde-grade discovery` → grades the discovery memo at the current path against the reference
+| Skill | What it runs | Source it reads |
+|---|---|---|
+| `/fde-qualify <case>` | Simulation 0: the exec pushes a favourite pilot; you qualify and write the charter | `simulations/0-use-case-qualification/` |
+| `/fde-stakeholder <case> <persona>` | Discovery or validation interview in character | `<case>/01_week1_discovery/STAKEHOLDER_INTERVIEWS.md` |
+| `/fde-grade <phase> <path> [case]` | Per-phase grade; uses `scoring.grade` when an API key is set, the in-session rubric otherwise | `GRADE_YOUR_WORK.md`, `scoring/` |
+| `/fde-grill <case> [portfolio]` | The 5-minute hostile oral defense | `<case>/ORAL_GRILL.md` |
+| `/fde-postmortem <case> [portfolio]` | Trap detection across your artifacts. Runs only when you call it, because it opens `EXPERT_TRAPS.md` | `POST_MORTEM_PROMPT.md`, `<case>/EXPERT_TRAPS.md` |
+| `/fde-adoption <case> <1-5>` | Simulation 5: post-handoff adoption scenarios | `simulations/5-adoption-after-handoff/playbook.md` |
 
-See Claude Code's [skill-creator documentation](https://github.com/anthropics/claude-cookbooks) for the pattern. Skills here would be customer-specific to your prep flow; the repo deliberately stays skill-free so you can wrap it your own way.
+Skills are optional. Every prompt still works pasted into any Claude chat.
+
+### Pattern 9: Call the Helix workforce over MCP
+
+The repo-root `.mcp.json` registers `helix-earnings`, an MCP server over the Helix prototype. Claude Code asks you to approve it the first time. Then:
+
+```
+You: Use helix-earnings to draft a note for sample call 2, then run check_draft
+     on this paragraph I wrote by hand: "..."
+Claude: [calls draft_sample_note and check_draft; reports the decision, the rules
+         that fired, and the compliance trace]
+```
+
+Install the prototype requirements first (`pip install -r .../prototype/requirements.txt`). The design exercise is `simulations/1-full-engagement/helix-finance/02_week2_solution/MCP_EXERCISE.md`.
+
+### Pattern 10: Let Claude Code keep the evals green on its own
+
+For longer unattended build sessions, add a hook that re-runs a prototype's tests and eval after every edit Claude makes inside it. Copy the `hooks` block from `tools/hooks/settings.example.json` into `.claude/settings.local.json`. When an edit breaks a test or the pass^k eval, the hook exits with code 2 and Claude sees the failure and fixes it before moving on. It runs in mock mode, so it costs nothing.
+
+For scripted runs without a session, use headless mode:
+
+```bash
+claude -p "Run the Calder adversarial eval in mock mode and list any failing cases with the agent that caused each" \
+  --allowedTools "Bash(python:*)" "Read"
+```
+
+Keep both off while you are doing the cognitive work yourself. They are for the build weeks, not for discovery.
 
 ## Common sessions, end to end
 

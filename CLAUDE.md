@@ -6,7 +6,7 @@ User-facing usage guide: [`USING_CLAUDE_CODE.md`](USING_CLAUDE_CODE.md).
 
 ## What this repo is
 
-Hands-on simulations of the Forward Deployed Engineer role. Two fictional 4-week customer engagements (Calder insurance + Helix hedge fund) with working Python agent prototypes, weighted eval suites, reference solutions per phase, and stakeholder role-play prompts. Plus 4 simulation types (full engagement, 5h take-home + Review, 60-min recommendation, client simulation), 18 portable frameworks, a case-aware HTML whiteboard, and engagement-cycle artifacts (retro, portfolio, skip-ahead).
+Hands-on simulations of the Forward Deployed Engineer role. Two fictional 4-week customer engagements (Calder insurance + Helix hedge fund) with working Python agent prototypes, weighted eval suites, reference solutions per phase, and stakeholder role-play prompts. Plus 6 simulation types (use-case qualification, full engagement, 5h take-home + Review, 60-min recommendation, client simulation, adoption after handoff), 19 portable frameworks, 6 project skills, a Helix MCP server, a case-aware HTML whiteboard, and engagement-cycle artifacts (retro, portfolio, skip-ahead).
 
 Doubles as interview prep for FDE-style roles at frontier AI labs.
 
@@ -30,7 +30,8 @@ The simulations are designed for the user to do the work. Reference solutions ex
 - **Don't pre-emptively summarize reference solutions.** If the user hasn't done the exercise, don't show them what good looks like. They're spoiling their own learning.
 - **Don't play both the interviewer and the grader in the same turn.** When asked to switch from in-character to grader, explicitly say "dropping character now, grading as external reviewer."
 - **Don't soft-pedal feedback.** The repo's discipline rule is: subtract 1 point per dimension from your gut grade. Most users over-rate themselves; useful feedback under-rates.
-- **Don't suggest skill installations** unless the user asks. The repo intentionally has no Claude Code skill dependencies.
+- **Don't suggest external skill installations** unless the user asks. The repo ships its own project skills in `.claude/skills/` (`/fde-qualify`, `/fde-stakeholder`, `/fde-grade`, `/fde-grill`, `/fde-postmortem`, `/fde-adoption`); they read the same prompt files listed below, so prefer them over re-deriving a prompt. `/fde-postmortem` opens `EXPERT_TRAPS.md`, so it only runs when the user calls it.
+- **Don't open `simulations/0-use-case-qualification/REFERENCE.md`** before the user has written their pilot charter. Same rule as the other reference solutions.
 
 ## Repo structure (key files only)
 
@@ -50,7 +51,11 @@ The simulations are designed for the user to do the work. Reference solutions ex
 │   ├── requirements.txt               # anthropic SDK
 │   └── README.md                      # Usage docs + end-to-end flow
 │
+├── .claude/skills/                    # 6 project skills (thin wrappers over the prompt files)
+├── .mcp.json                          # Registers the helix-earnings MCP server
+│
 ├── simulations/
+│   ├── 0-use-case-qualification/      # Pre-engagement gate: 3 candidates, exec role-play, pilot charter (REFERENCE.md = spoiler)
 │   ├── 1-full-engagement/             # The main simulation
 │   │   ├── RETRO_TEMPLATE.md          # End-of-engagement retrospective
 │   │   ├── PORTFOLIO_TEMPLATE.md      # How to package as interview portfolio
@@ -80,9 +85,10 @@ The simulations are designed for the user to do the work. Reference solutions ex
 │   │   └── helix-finance/             # Same shape as calder-insurance/ + EXPERT_TRAPS.md + ORAL_GRILL.md
 │   ├── 2-take-home-5h/                # 5h take-home + 60-min Review
 │   ├── 3-recommendation-60min/        # 1-hour live conversation
-│   └── 4-client-simulation/           # Hostile-customer role-play
+│   ├── 4-client-simulation/           # Hostile-customer role-play
+│   └── 5-adoption-after-handoff/      # Weeks 6-12: adoption metric stack, 30/60/90, 5 scenarios
 │
-├── frameworks/                        # 18 portable frameworks
+├── frameworks/                        # 19 portable frameworks
 │   ├── 4-source-convergence.md
 │   ├── 3-lens-scaffold.md
 │   ├── outcome-risk-matrix.md
@@ -100,10 +106,12 @@ The simulations are designed for the user to do the work. Reference solutions ex
 │   ├── system-design-round.md         # design-round method + RAG/tools/MCP/trajectory-eval/cost depth + drills
 │   ├── orchestration-topology.md      # boundary test, 6 patterns, MCP vs A2A, delegation contracts, governance
 │   ├── trust-surface-design.md        # adoption layer: attribution, transparency, publish gate, permissions, stakes routing, autonomy ladder
-│   └── agent-harness.md               # control-plane frame + long-horizon: state/checkpoint/recovery/verify/earn-autonomy
+│   ├── agent-harness.md               # control-plane frame + long-horizon: state/checkpoint/recovery/verify/earn-autonomy
+│   └── platform-decisions.md          # entry point / capability features / model tier per agent / context
 │
 └── tools/
-    └── agent_design_practice.html     # Case-aware 3-lens whiteboard
+    ├── agent_design_practice.html     # Case-aware 3-lens whiteboard
+    └── hooks/                         # Opt-in PostToolUse hook: re-run tests + eval after edits to a prototype
 ```
 
 ## Key commands
@@ -117,6 +125,7 @@ The simulations are designed for the user to do the work. Reference solutions ex
 | Open case brief in browser | `start CASE_BRIEF.html` (Windows) / `open CASE_BRIEF.html` (macOS) |
 | Open whiteboard with Calder pre-loaded | `tools/agent_design_practice.html?case=calder` (deep-link via URL) |
 | Grade a phase against the reference | `python -m scoring.grade phase1 path/to/my_memo.md --case calder --json-output grades/phase1.json` |
+| Helix MCP server (stdio) | `python simulations/1-full-engagement/helix-finance/02_week2_solution/prototype/mcp_server.py` |
 | Bundle the portfolio | `python -m scoring.bundle ~/my-fde-portfolio/calder/ --include-grades ~/my-fde-portfolio/calder/grades/ -o bundle.md` |
 
 ## Credential-layer tooling
@@ -181,6 +190,8 @@ Personas' kill-criteria, what they would and wouldn't say, and tone are in `STAK
 
 - **The agent harness** — the control plane between a probabilistic model and deterministic enterprise systems. Unifies the repo's production-thinking frameworks (context, tools, permissions, observability, eval) and adds the long-horizon layer the short-horizon cases skip: explicit task state (not conversation history), checkpoints/recovery/idempotency, the plan→execute→verify→re-plan loop, verify-outcomes-not-intentions (side effects), and earn-autonomy. Use for long-horizon "AI worker" design questions.
 
+- **Platform decisions** — four choices per agent before any prompt: entry point (where the accountable human works), capability features (tools/MCP, Skills, structured outputs, citations, caching, batch), model tier (smallest that clears the eval at pass^k), context (fix context before changing the model). Use when the user writes a build plan or is asked "why that model?".
+
 When suggesting or critiquing, name the framework. Don't re-derive.
 
 ## Conventions for in-character play
@@ -206,6 +217,7 @@ Avoid: dumping the full repo structure on them.
 If the user is doing a multi-week engagement, maintain engagement state in the conversation via TodoWrite. Suggested initial todo list for the full Calder engagement:
 
 ```
+- Pre-engagement: pilot charter (sim 0, optional)
 - Week 1 discovery: stakeholder map
 - Week 1 discovery: 7 interview notes
 - Week 1 discovery: data pull request
@@ -227,6 +239,7 @@ If the user is doing a multi-week engagement, maintain engagement state in the c
 - Week 4 handoff: operational owner named
 - Post-engagement: RETRO.md filled in
 - Post-engagement: portfolio packaging
+- Post-handoff: 30/60/90 adoption plan + one sim 5 scenario (optional)
 ```
 
 Update as the engagement progresses. Mark phases complete only when the artifact exists in the user's work-repo (not the simulation repo).

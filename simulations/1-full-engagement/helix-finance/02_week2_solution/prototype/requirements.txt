@@ -5,3 +5,4 @@ python-dotenv>=1.0.0
 pytest>=8.0.0
 datasets>=2.18.0
 yfinance>=0.2.0
+mcp>=1.2.0

@@ -143,7 +143,29 @@ cd simulations/4-client-simulation
 
 Do one scenario per evening over a week. By scenario 5, the de-escalation script should be muscle memory.
 
-## Path E: Just the frameworks (no time at all)
+## Path E: Use-case qualification (sim 0, ~45-60 min)
+
+Best if: you're preparing for "how would you pick the first use case?" or want to start a full engagement the way real ones start.
+
+```bash
+cd simulations/0-use-case-qualification
+```
+
+1. Read your case's section of `candidates.md` and score all three candidates on `qualification_scorecard.md`
+2. Run the exec call: paste the prompt from `exec_roleplay_prompt.md` into Claude, or run `/fde-qualify calder` in Claude Code
+3. Write the one-page pilot charter, then compare with `REFERENCE.md`
+
+## Path F: Adoption after handoff (sim 5, ~20-30 min per scenario)
+
+Best if: you've finished a full engagement, or your loop asks "what happened after you left?".
+
+```bash
+cd simulations/5-adoption-after-handoff
+```
+
+Read the metric stack and 30/60/90 plan in `playbook.md`, then run one scenario per sitting (or `/fde-adoption helix 1` in Claude Code).
+
+## Path G: Just the frameworks (no time at all)
 
 Best if: you have an interview tomorrow and want the cheat sheet.
 
@@ -151,7 +173,7 @@ Best if: you have an interview tomorrow and want the cheat sheet.
 cd frameworks
 ```
 
-Read all 6 framework files (~30 min total). They generalize to any FDE case.
+Start with the 6 core frameworks: 4-source convergence, 3-lens scaffold, Outcome Risk Matrix, workflow decomposition, agent shapes, and platform decisions (~30 min total). They generalize to any FDE case.
 
 For the agent design / whiteboarding round specifically, also open:
 
