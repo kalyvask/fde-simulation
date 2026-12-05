@@ -10,6 +10,7 @@ There's almost no public material that simulates this end-to-end. Most "AI engin
 
 What you can do with it:
 
+- **Qualify the pilot before the engagement**: score three candidate use cases, decline the exec's favourite, and write a pilot charter with a real baseline
 - **Run a 4-week customer engagement** end-to-end on two fictional cases (insurance + finance), with synthetic data and working Python agent prototypes
 - **Identify and scope problems** using six discovery frameworks on a real-feeling customer brief (12-stakeholder political maps, kill-criteria framing, 4-source convergence)
 - **Build agents** by extending the prototype scaffolds — 5-7 specialized agents per case, hybrid deterministic + LLM, examiner-readable audit traces
@@ -19,6 +20,8 @@ What you can do with it:
 - **Detect expert traps** — the 5 places per case where a candidate's first instinct produces a defensible-looking artifact that a senior FDE would reject
 - **Defend the build verbally** under a 5-minute hostile oral grill that mirrors how OpenAI / Anthropic / Sierra / Palantir actually interview for these roles
 - **Bundle the engagement** into a single submittable Markdown pack (memos + prototype tree + key files + eval output + grade summary) ready to attach to a take-home or share as a portfolio sample
+- **Run adoption after handoff**: five weeks-6-to-12 scenarios, from quiet usage decay to the renewal review
+- **Call the workforce over MCP**: the Helix prototype ships as an MCP server any Claude client can use
 
 The same material doubles as comprehensive interview prep for FDE-style roles at frontier AI labs and AI workforce platforms. That use is documented but secondary; the primary purpose is hands-on role simulation.
 
@@ -37,7 +40,11 @@ Runs both prototypes end-to-end at pass^k=5 production threshold. No API key req
 
 ## Driving the simulations with Claude Code
 
-If you use Claude Code as your operating environment, the repo is designed for it: `CLAUDE.md` auto-loads on session start with repo structure, stakeholder personas, and behavioral conventions (do/don't ghostwrite, grade harshly, stay in character). See [`USING_CLAUDE_CODE.md`](USING_CLAUDE_CODE.md) for the 8 patterns you'll use most — opening an engagement, stakeholder role-play, per-phase grading, extending prototypes, running the 60-min take-home Review, client-simulation scenarios, engagement state coaching, and frameworks-applied review.
+If you use Claude Code as your operating environment, the repo is designed for it: `CLAUDE.md` auto-loads on session start with repo structure, stakeholder personas, and behavioral conventions (do/don't ghostwrite, grade harshly, stay in character). See [`USING_CLAUDE_CODE.md`](USING_CLAUDE_CODE.md) for the 10 patterns you'll use most — opening an engagement, stakeholder role-play, per-phase grading, extending prototypes, running the 60-min take-home Review, client-simulation scenarios, engagement state coaching, and frameworks-applied review.
+
+### Shipped skills and MCP server
+
+Open the repo in Claude Code and six project skills are available with no install: `/fde-qualify`, `/fde-stakeholder`, `/fde-grade`, `/fde-grill`, `/fde-postmortem` and `/fde-adoption`. They read the same prompt files you would paste by hand. The repo-root `.mcp.json` also registers `helix-earnings`, an MCP server that exposes the Helix workforce and its compliance gates as tools. An opt-in hook in `tools/hooks/` re-runs a prototype's tests and eval whenever Claude edits it.
 
 ## The credential layer — what turns practice into proof
 
@@ -76,10 +83,12 @@ Each case includes:
 
 | | Time | Output | Use |
 |---|---|---|---|
+| **[`0-use-case-qualification`](simulations/0-use-case-qualification/)** | 45-60 min | Scored candidates + one-page pilot charter | The pre-engagement gate. Pick the pilot, decline the exec's favourite, set a real baseline. Feeds sim 1's wedge hypothesis. |
 | **[`1-full-engagement`](simulations/1-full-engagement/)** | 20-40 hrs over 2-4 weeks | Discovery memo, wedge proposal, working Python prototype, weighted eval suite, field memo, retrospective | The headline simulation. Run the FDE role end-to-end on Calder + Helix. |
 | **[`2-take-home-5h`](simulations/2-take-home-5h/)** | 6 hrs (5h build + 1h Review) | Repo + 4-slide deck + 5-min video + eval results | Compressed version. Build under a real clock, then defend the build live. |
 | **[`3-recommendation-60min`](simulations/3-recommendation-60min/)** | 1 hr | Structured live conversation | The 60-min recommendation-only format. No artifact, just live structuring. |
 | **[`4-client-simulation`](simulations/4-client-simulation/)** | 20-30 min × 5 scenarios | Live de-escalation transcript | Hostile-customer role-play (failing demo, SLA breach, scope dispute). Practice ownership language and composure. |
+| **[`5-adoption-after-handoff`](simulations/5-adoption-after-handoff/)** | 20-30 min × 5 scenarios | Adoption decisions + commitments | Weeks 6-12 after handoff: quiet usage decay, champion leaves, a skeptic finds a bad output, expansion pressure, the renewal review. |
 
 ### Working prototypes
 
@@ -103,7 +112,7 @@ Each agent run produces an examiner-readable audit trace.
 
 ### Frameworks (used across all simulations)
 
-18 portable frameworks that show up in every FDE engagement:
+19 portable frameworks that show up in every FDE engagement:
 
 1. [4-source convergence](frameworks/4-source-convergence.md) — Buyer / Brief / Industry / Operator triangulation for discovery
 2. [3-lens scaffold](frameworks/3-lens-scaffold.md) — Customer / Product / Technical for any agent design; AI-capability-relationship segmentation
@@ -123,6 +132,7 @@ Each agent run produces an examiner-readable audit trace.
 16. [Trust surface design](frameworks/trust-surface-design.md) — the adoption layer: attribution, transparency depth, publish gate (and where the approval renders), permission inheritance, stakes routing, an onboarding-style autonomy ladder, and the post-handoff refinement loop
 17. [Orchestration topology](frameworks/orchestration-topology.md) — when a reasoning boundary beats a tool, the 6 orchestration patterns, MCP vs. A2A, delegation contracts, and the governance/observability layers
 18. [The agent harness](frameworks/agent-harness.md) — the control-plane frame + the long-horizon layer the short-horizon cases skip: explicit state, checkpointing/recovery, re-planning, outcome verification, earn-autonomy
+19. [Platform decisions](frameworks/platform-decisions.md) — the four choices that set output quality before any prompt: entry point, capability features, model tier per agent, and context; applied to Calder and Helix
 
 ### Tools
 
@@ -151,6 +161,7 @@ fde-simulation/
 │   └── README.md                      # Setup + end-to-end flow
 │
 ├── simulations/
+│   ├── 0-use-case-qualification/      # Pre-engagement pilot selection + charter
 │   ├── 1-full-engagement/             # 20-40 hours, multi-week
 │   │   ├── RETRO_TEMPLATE.md          # End-of-engagement retrospective
 │   │   ├── PORTFOLIO_TEMPLATE.md      # How to package as a portfolio piece
@@ -163,10 +174,13 @@ fde-simulation/
 │   │   └── helix-finance/             # Same shape, with its own EXPERT_TRAPS + ORAL_GRILL
 │   ├── 2-take-home-5h/                # 6 hours (5h build + 1h Review)
 │   ├── 3-recommendation-60min/        # 1 hour live conversation
-│   └── 4-client-simulation/           # Live customer-handling role-play
+│   ├── 4-client-simulation/           # Live customer-handling role-play
+│   └── 5-adoption-after-handoff/      # Weeks 6-12: usage, champions, renewal
 │
-├── frameworks/                        # 18 portable FDE frameworks
-└── tools/                             # Interactive 3-lens whiteboard
+├── frameworks/                        # 19 portable FDE frameworks
+├── tools/                             # Interactive 3-lens whiteboard + opt-in eval hook
+├── .claude/skills/                    # 6 project skills (/fde-qualify, /fde-stakeholder, ...)
+└── .mcp.json                          # Registers the helix-earnings MCP server
 ```
 
 ## How the engagement actually plays out

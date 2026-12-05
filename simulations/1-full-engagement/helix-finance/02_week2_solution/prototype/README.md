@@ -56,7 +56,8 @@ prototype/
 ├── scripts/
 │   ├── run_e2e.py
 │   └── run_eval.py
-├── tests/                        # policy library + reference eval tests
+├── tests/                        # policy library + reference eval + MCP server tests
+├── mcp_server.py                 # The workforce + policy gates as MCP tools
 └── requirements.txt
 ```
 
@@ -67,6 +68,15 @@ prototype/
 3. **Trace-first.** Every agent writes to AuditTrace on every call. Same pattern as Calder. The trace is examiner-readable for FINRA compliance review.
 4. **Hybrid det+LLM** with even more deterministic guardrails than Calder. Finance regulatory cost is higher; engineer more deterministic guards.
 5. **Pass^k=5 production gate.** Same as the agent development lifecycle default.
+6. **MCP surface exposes gates, never a bare drafter.** `mcp_server.py` lets any MCP client (Claude Code, Claude Desktop, an Agent SDK agent) call the policy checks and the full pipeline. There is no drafter-only tool, every tool is read-only, and the watch list never appears in a tool output. See `../MCP_EXERCISE.md`.
+
+## Run as an MCP server
+
+```bash
+python mcp_server.py   # stdio transport; mock mode without an API key
+```
+
+From the repo root, Claude Code reads `.mcp.json` and offers to enable the `helix-earnings` server. Tools: `list_sample_calls`, `check_input`, `check_draft`, `draft_note`, `draft_sample_note`. Works with MCP Python SDK 1.x and 2.x. If `python` is not on your PATH (common on macOS), change `command` in `.mcp.json` to `python3`.
 
 ## What's NOT in v1
 

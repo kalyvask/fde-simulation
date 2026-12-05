@@ -1,6 +1,6 @@
 # Frameworks
 
-> Eighteen portable frameworks that show up in every FDE engagement. Internalize these and they generalize to any case.
+> Nineteen portable frameworks that show up in every FDE engagement. Internalize these and they generalize to any case.
 
 | Framework | One-line definition | Deploy in... |
 |---|---|---|
@@ -22,6 +22,7 @@
 | [Trust surface design](trust-surface-design.md) | The 5 decisions that make a working agent get *used*: attribution, transparency depth, publish gate (and where it renders), permission inheritance, stakes routing — plus the onboarding-style autonomy ladder and the post-launch refinement loop | Solution Strategy + Risk & Validation + handoff |
 | [Orchestration topology](orchestration-topology.md) | When to add a reasoning boundary vs. a tool (6-signal boundary test), the 6 orchestration patterns, MCP vs. A2A, the 6-field delegation contract, and the governance/observability layers | Solution Strategy + System-design round |
 | [The agent harness](agent-harness.md) | The control plane around the model: unifies context/tools/permissions/observability and adds the long-horizon layer (state, checkpoints, recovery, outcome verification, earn-autonomy) | Long-horizon system design + architecture review |
+| [Platform decisions](platform-decisions.md) | The four choices that set output quality before any prompt: entry point, capability features, model tier per agent, context | Solution Strategy + build plan + oral grill |
 
 ## How to deploy them
 

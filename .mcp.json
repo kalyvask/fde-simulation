@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "helix-earnings": {
+      "command": "python",
+      "args": ["simulations/1-full-engagement/helix-finance/02_week2_solution/prototype/mcp_server.py"],
+      "env": {}
+    }
+  }
+}

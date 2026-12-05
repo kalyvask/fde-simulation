@@ -4,7 +4,7 @@
 
 ## Why this exists
 
-The repo has 4 simulation formats and 18 frameworks. Candidates ask: "I have an OpenAI Deployed PM final round in 2 weeks — which simulation should I actually run?" This map answers that.
+The repo has 6 simulation formats and 19 frameworks. Candidates ask: "I have an OpenAI Deployed PM final round in 2 weeks — which simulation should I actually run?" This map answers that.
 
 Two axes:
 1. **Which simulation format covers which interview signal** (the matrix below)
@@ -42,6 +42,21 @@ Legend: `█` = primary coverage (deliverable proves it), `▒` = secondary cove
 | Strategy and competitive positioning under pressure | ▒ | ▒ | █ | █ |
 | Speed under a hard clock | ▒ | █ | █ | █ |
 | Portfolio artifact suitable to submit | █ | █ | | |
+
+**Two bookend formats** sit outside the matrix because they cover signals the four core formats do not:
+
+| Interview signal | 0. Use-case qualification (45-60m) | 5. Adoption after handoff (20-30m × 5) |
+|---|---|---|
+| Qualifying a use case before building (pain, baseline, data, owner, reversibility) | █ | |
+| Declining the buyer's favourite without losing the sponsor | █ | ▒ |
+| Pilot design: baseline, success threshold, kill criteria | █ | ▒ |
+| Reading usage and override data, not just eval data | | █ |
+| Champion network and ownership transfer | | █ |
+| Responding to one visible production failure | | █ |
+| Sequencing expansion behind evidence | ▒ | █ |
+| Proving value at renewal against the original baseline | ▒ | █ |
+
+Run sim 0 before sim 1 (its charter becomes the wedge hypothesis) and sim 5 after it. Both map closely to partner and customer-success-heavy FDE loops, where the interviewer asks "how did you pick the use case?" and "what happened after you left?".
 
 **How to read this**: if your loop is "60-min final round only," sim 3 covers everything you need. If your loop is "5-hour take-home then 1-hour review," sim 2 was built for that exact shape. If your loop is "4-week paid trial" or "two onsites with a take-home", sim 1 is the only option that produces a portfolio piece deep enough to defend.
 
